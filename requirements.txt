@@ -1,0 +1,8 @@
+# Runtime dependencies for the app (used by Streamlit Community Cloud).
+# scikit-learn is pinned because the saved model must be loaded with the
+# version that trained it. For development use: pip install -e ".[dev]"
+joblib==1.6.0
+numpy==2.5.3
+pandas==3.0.5
+scikit-learn==1.10.0
+streamlit==1.69.0
