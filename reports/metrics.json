@@ -1,0 +1,296 @@
+{
+  "meta": {
+    "package_version": "2.0.0",
+    "trained_on": "2026-12-26",
+    "python": "3.13.18",
+    "scikit_learn": "1.10.0",
+    "seed": 42,
+    "data": "CDC BRFSS 2015 (Kaggle extract by Alex Teboul), 253,680 US adults",
+    "rows": {
+      "train": 152208,
+      "validation": 50736,
+      "test": 50736
+    },
+    "chosen_model": "logistic",
+    "selection_rule": "logistic regression unless boosting improves validation ROC-AUC by >= 0.01",
+    "boosting_auc_gain_on_validation": 0.002250511685936596,
+    "target_sensitivity": 0.8,
+    "threshold": 0.12466387176593303,
+    "features": [
+      "Age",
+      "BMI",
+      "GenHlth",
+      "Sex",
+      "HighBP",
+      "HighChol",
+      "Smoker",
+      "Stroke",
+      "HeartDiseaseorAttack",
+      "PhysActivity",
+      "Fruits",
+      "Veggies",
+      "HvyAlcoholConsump",
+      "DiffWalk",
+      "MentHlth",
+      "PhysHlth"
+    ],
+    "test_summary": {
+      "prevalence": 0.13932907600126143,
+      "roc_auc": 0.8202306293683971,
+      "sensitivity": 0.7962936766162116,
+      "specificity": 0.6914832711200678,
+      "ppv": 0.29469661274278836
+    }
+  },
+  "validation": {
+    "logistic": {
+      "roc_auc": 0.8231046710484983,
+      "pr_auc": 0.4257251643266128,
+      "brier": 0.09765773507874857
+    },
+    "boosting": {
+      "roc_auc": 0.8253551827344349,
+      "pr_auc": 0.4291542268910672,
+      "brier": 0.09716639812582104
+    },
+    "logistic_all_features": {
+      "roc_auc": 0.8257542811296141,
+      "pr_auc": 0.42811384591579177,
+      "brier": 0.09730339164752119
+    },
+    "boosting_all_features": {
+      "roc_auc": 0.8279037260294227,
+      "pr_auc": 0.43216483479521006,
+      "brier": 0.09683869223582185
+    },
+    "points_score": {
+      "roc_auc": 0.7579487516835406,
+      "pr_auc": 0.2978849788306742
+    }
+  },
+  "test": {
+    "n": 50736,
+    "prevalence": 0.13932907600126143,
+    "roc_auc": 0.8202306293683971,
+    "pr_auc": 0.4113356022240945,
+    "roc_auc_ci": [
+      0.8155184708870257,
+      0.824920378922643
+    ],
+    "calibration": {
+      "brier": 0.09874659321059422,
+      "mean_predicted": 0.13969307196895908,
+      "observed_rate": 0.13932907600126143,
+      "slope": 0.9604401795907447,
+      "intercept": -0.05645069225318944
+    },
+    "calibration_bins": [
+      {
+        "predicted": 0.006588650794495741,
+        "observed": 0.004138746551044541
+      },
+      {
+        "predicted": 0.015154728334564651,
+        "observed": 0.011233740638549468
+      },
+      {
+        "predicted": 0.026366718080323162,
+        "observed": 0.024832479306267245
+      },
+      {
+        "predicted": 0.04193804507171919,
+        "observed": 0.03586913677571935
+      },
+      {
+        "predicted": 0.06327315928025597,
+        "observed": 0.07213243988963343
+      },
+      {
+        "predicted": 0.09424985406765923,
+        "observed": 0.1030744974379188
+      },
+      {
+        "predicted": 0.13833867594864474,
+        "observed": 0.14803863591563177
+      },
+      {
+        "predicted": 0.20278764824890383,
+        "observed": 0.21466587817859256
+      },
+      {
+        "predicted": 0.3047315748716829,
+        "observed": 0.31835205992509363
+      },
+      {
+        "predicted": 0.5036180827473407,
+        "observed": 0.4610684013404297
+      }
+    ],
+    "operating_point": {
+      "threshold": 0.12466387176593303,
+      "sensitivity": 0.7962936766162116,
+      "specificity": 0.6914832711200678,
+      "ppv": 0.29469661274278836,
+      "npv": 0.9544807965860598,
+      "flagged_fraction": 0.3764782403027436,
+      "tp": 5629,
+      "fp": 13472,
+      "fn": 1440,
+      "tn": 30195
+    },
+    "sensitivity_ci": [
+      0.786805219404697,
+      0.8050390125187002
+    ],
+    "specificity_ci": [
+      0.6876208017867612,
+      0.6954133728438455
+    ],
+    "comparison": {
+      "boosting": {
+        "roc_auc": 0.8237724601798402,
+        "pr_auc": 0.41853058700270723
+      },
+      "points_score": {
+        "roc_auc": 0.7571605943505172,
+        "pr_auc": 0.2951291805822504,
+        "cutoff": 5,
+        "operating_point": {
+          "threshold": 5.0,
+          "sensitivity": 0.8117131135945679,
+          "specificity": 0.5774841413424325,
+          "ppv": 0.23722507028278486,
+          "npv": 0.949864396564713,
+          "flagged_fraction": 0.4767423525701671,
+          "tp": 5738,
+          "fp": 18450,
+          "fn": 1331,
+          "tn": 25217
+        }
+      }
+    },
+    "subgroups": [
+      {
+        "group": "Age",
+        "level": "18-44",
+        "n": 10962,
+        "prevalence": 0.04187192118226601,
+        "roc_auc": 0.8416989273943309,
+        "sensitivity": 0.4400871459694989,
+        "specificity": 0.9390650290393221,
+        "ppv": 0.23990498812351543,
+        "flagged_fraction": 0.07681080094873198
+      },
+      {
+        "group": "Age",
+        "level": "45-64",
+        "n": 21855,
+        "prevalence": 0.13452299245024021,
+        "roc_auc": 0.8250373313480825,
+        "sensitivity": 0.79421768707483,
+        "specificity": 0.7021940259053661,
+        "ppv": 0.29304718875502006,
+        "flagged_fraction": 0.3645847632120796
+      },
+      {
+        "group": "Age",
+        "level": "65+",
+        "n": 17919,
+        "prevalence": 0.20481053630224902,
+        "roc_auc": 0.7489672586612991,
+        "sensitivity": 0.8425068119891008,
+        "specificity": 0.4947715629166959,
+        "ppv": 0.30045670974638033,
+        "flagged_fraction": 0.5743066019309113
+      },
+      {
+        "group": "Sex",
+        "level": "Female",
+        "n": 28531,
+        "prevalence": 0.12915775822789247,
+        "roc_auc": 0.8309041770576766,
+        "sensitivity": 0.7940298507462686,
+        "specificity": 0.7168155839974242,
+        "ppv": 0.293716121260791,
+        "flagged_fraction": 0.34916406715502435
+      },
+      {
+        "group": "Sex",
+        "level": "Male",
+        "n": 22205,
+        "prevalence": 0.15239810853411395,
+        "roc_auc": 0.8059397037512672,
+        "sensitivity": 0.7987588652482269,
+        "specificity": 0.6580415493331917,
+        "ppv": 0.2957654010285589,
+        "flagged_fraction": 0.41157396982661565
+      },
+      {
+        "group": "Income",
+        "level": "under $35k",
+        "n": 16592,
+        "prevalence": 0.20973963355834138,
+        "roc_auc": 0.783734913354793,
+        "sensitivity": 0.8594827586206897,
+        "specificity": 0.5531574130567419,
+        "ppv": 0.33796610169491526,
+        "flagged_fraction": 0.5333895853423336
+      },
+      {
+        "group": "Income",
+        "level": "$35k-$75k",
+        "n": 16011,
+        "prevalence": 0.1324714258946974,
+        "roc_auc": 0.806015252867465,
+        "sensitivity": 0.7807637906647807,
+        "specificity": 0.6847372210223183,
+        "ppv": 0.2743993371996686,
+        "flagged_fraction": 0.37692836175129596
+      },
+      {
+        "group": "Income",
+        "level": "$75k and over",
+        "n": 18133,
+        "prevalence": 0.08095737053989963,
+        "roc_auc": 0.8317808824479177,
+        "sensitivity": 0.6689373297002725,
+        "specificity": 0.805940594059406,
+        "ppv": 0.2329222011385199,
+        "flagged_fraction": 0.23250427397562456
+      },
+      {
+        "group": "Education",
+        "level": "High school or less",
+        "n": 15225,
+        "prevalence": 0.19277504105090312,
+        "roc_auc": 0.7826667849514086,
+        "sensitivity": 0.834412265758092,
+        "specificity": 0.576566314076485,
+        "ppv": 0.32000522670848036,
+        "flagged_fraction": 0.5026600985221675
+      },
+      {
+        "group": "Education",
+        "level": "Some college",
+        "n": 14048,
+        "prevalence": 0.1497010250569476,
+        "roc_auc": 0.812582117236892,
+        "sensitivity": 0.8088445078459344,
+        "specificity": 0.6688154039347007,
+        "ppv": 0.3006894113487714,
+        "flagged_fraction": 0.40269077448747154
+      },
+      {
+        "group": "Education",
+        "level": "College graduate",
+        "n": 21463,
+        "prevalence": 0.0946279644038578,
+        "roc_auc": 0.8369055499170028,
+        "sensitivity": 0.7282127031019202,
+        "specificity": 0.7780979827089337,
+        "ppv": 0.25539630461060264,
+        "flagged_fraction": 0.2698131668452686
+      }
+    ]
+  }
+}
